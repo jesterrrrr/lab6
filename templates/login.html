@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; min-height: 100vh;
+               display: flex; align-items: center; justify-content: center; }
+        .box { background: #fff; padding: 28px 32px; border-radius: 12px;
+               box-shadow: 0 8px 24px rgba(0,0,0,.12); width: 320px; }
+        h1 { margin-top: 0; font-size: 22px; color: #1f3a5f; }
+        label { display: block; margin: 12px 0 4px; color: #4a5568; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #cbd5e0;
+                border-radius: 6px; }
+        button { margin-top: 18px; width: 100%; padding: 10px; border: 0; border-radius: 6px;
+                 background: #2b6cb0; color: #fff; font-size: 15px; cursor: pointer; }
+        .error { color: #c53030; margin-top: 12px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Авторизация</h1>
+        <form method="post">
+            <label for="username">Имя пользователя</label>
+            <input id="username" name="username" type="text" required>
+
+            <label for="password">Пароль</label>
+            <input id="password" name="password" type="password" required>
+
+            <button type="submit">Войти</button>
+        </form>
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+    </div>
+</body>
+</html>

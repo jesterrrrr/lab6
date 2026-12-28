@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Деплой на Heroku</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; min-height: 100vh;
+               display: flex; align-items: center; justify-content: center; }
+        .box { background: #fff; padding: 28px 32px; border-radius: 12px;
+               box-shadow: 0 8px 24px rgba(0,0,0,.12); max-width: 460px; text-align: center; }
+        h1 { margin-top: 0; font-size: 22px; color: #1f3a5f; }
+        code { background: #edf2f7; padding: 2px 6px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Приложение для Heroku</h1>
+        <p>Сервис: <code>{{ service }}</code></p>
+        <p>Версия Python: <code>{{ python_version }}</code></p>
+        <p>Запускается через <code>gunicorn heroku_app:app</code> (см. Procfile).</p>
+    </div>
+</body>
+</html>

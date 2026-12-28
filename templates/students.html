@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f7fafc; }
+        h1 { color: #2b6cb0; }
+        table { border-collapse: collapse; width: 100%; max-width: 600px; background: #fff; }
+        th, td { border: 1px solid #cbd5e0; padding: 8px 12px; text-align: left; }
+        th { background: #edf2f7; }
+        .excellent { color: #2f855a; font-weight: bold; }
+        .normal { color: #2b6cb0; }
+    </style>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <p>Всего студентов: {{ students | length }}</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Группа</th>
+                <th>Оценка</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.group }}</td>
+                <td class="{{ 'excellent' if student.grade == 5 else 'normal' }}">
+                    {{ student.grade }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p>Студентов с оценкой 4 и выше: {{ good_students }}</p>
+</body>
+</html>
